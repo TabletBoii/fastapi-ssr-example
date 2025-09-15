@@ -1,0 +1,30 @@
+{% extends 'admin_base.html' %}
+{% import "macros/table_macros.html" as table_macros %}
+{% block title %}Главная{% endblock %}
+
+{% block admin_content %}
+  {{ table_macros.render_table(
+        headers,
+        users_list,
+        edit_url='users',
+        delete_url='users',
+        create_url='users',
+        entity_fields=entity_fields,
+        modal_item_name='Пользователь',
+        item_keys=[
+            "name"
+        ],
+        modal_fields=[
+            {'name': 'name', 'label': 'Username'},
+            {'name': 'microsoft_email', 'label': 'Email', 'type': 'email'},
+            {'name': 'microsoft_oid', 'label': 'Microsoft ID'},
+            {'name': 'description', 'label': 'Описание', 'element': 'textarea'},
+            {'name': 'is_activated', 'label': 'Активирован(true, false, 1, 0, истина, ложь, да, нет)'},
+        ],
+        column_filters={
+            'name': {'type':'select'},
+            'is_activated': {'type':'boolean'},
+            'microsoft_email': {'type':'select'}
+        }
+     ) }}
+{% endblock %}
